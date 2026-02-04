@@ -363,15 +363,14 @@ const questionsData = [
 
 let questions = [];
 
-// DOM Elements
-const bgLayer = document.getElementById('background-layer');
-const questHindi = document.getElementById('question-text-hindi');
-const questEnglish = document.getElementById('question-text-english');
-const scoreDisplay = document.getElementById('score');
-const feedbackOverlay = document.getElementById('feedback-overlay');
-const feedbackTitle = document.getElementById('feedback-title');
-const feedbackDescription = document.getElementById('feedback-description');
-const nextBtn = document.getElementById('btn-next');
+// DOM Elements (assigned after DOM is ready)
+let bgLayer;
+let questHindi;
+let questEnglish;
+let scoreDisplay;
+let feedbackOverlay;
+let feedbackTitle;
+let feedbackDescription;
 
 // Initialize Game
 function initGame() {
@@ -423,12 +422,14 @@ function loadQuestion() {
     const tempImg = new Image();
     tempImg.src = imageUrl;
     tempImg.onload = () => {
-        bgLayer.style.backgroundImage = `url('${imageUrl}')`;
+        if (bgLayer) {
+            bgLayer.style.backgroundImage = `url('${imageUrl}')`;
+        }
     };
-    // If it takes too long, we keep previous image or show loader.
-    // For now, we trust the speed. 
-    // Fallback:
-    bgLayer.style.backgroundImage = `url('${imageUrl}')`;
+    // Fallback: if load is slow or fails silently, at least try to set it once
+    if (bgLayer) {
+        bgLayer.style.backgroundImage = `url('${imageUrl}')`;
+    }
 }
 
 // Check Answer
@@ -472,11 +473,14 @@ function updateScore() {
 
 // Confetti Effect
 function triggerConfetti() {
-    confetti({
-        particleCount: 150,
-        spread: 70,
-        origin: { y: 0.6 }
-    });
+    // Only run if the library actually loaded
+    if (typeof confetti === 'function') {
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    }
 }
 
 function playSound(type) {
@@ -538,5 +542,28 @@ function endGame() {
     document.querySelector('.buttons-container').style.display = 'none';
 }
 
-// Start
-initGame();
+// Start AFTER DOM is fully loaded and buttons exist
+window.addEventListener('DOMContentLoaded', () => {
+    // Wire DOM references
+    bgLayer = document.getElementById('background-layer');
+    questHindi = document.getElementById('question-text-hindi');
+    questEnglish = document.getElementById('question-text-english');
+    scoreDisplay = document.getElementById('score');
+    feedbackOverlay = document.getElementById('feedback-overlay');
+    feedbackTitle = document.getElementById('feedback-title');
+    feedbackDescription = document.getElementById('feedback-description');
+
+    // Attach click handlers to buttons in a safe way
+    const btnWrong = document.getElementById('btn-wrong');
+    const btnRight = document.getElementById('btn-right');
+
+    if (btnWrong) {
+        btnWrong.addEventListener('click', () => checkAnswer(false));
+    }
+    if (btnRight) {
+        btnRight.addEventListener('click', () => checkAnswer(true));
+    }
+
+    // Initialize the game
+    initGame();
+});
