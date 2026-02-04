@@ -50,6 +50,8 @@ html {
     z-index: 0;
     /* Was -1, moved to 0 to sit above body bg */
     transition: background-image 0.5s ease-in-out;
+    pointer-events: none;
+    /* CRITICAL: Allows clicks to pass through to buttons */
 }
 
 /* Dark overlay to improve text readability */
