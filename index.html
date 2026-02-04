@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahi ya Galat?</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <div id="game-container">
+        <!-- Dynamic Background Image will be set here via JS -->
+        <div id="background-layer"></div>
+
+        <!-- Score Board -->
+        <div class="score-board">
+            Score: <span id="score">0</span>
+        </div>
+
+        <!-- Glass Card -->
+        <div class="glass-card">
+            <h2 id="question-text-hindi">Loading...</h2>
+            <p id="question-text-english">Please wait...</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="buttons-container">
+            <button id="btn-wrong" class="game-btn wrong" onclick="checkAnswer(false)">
+                ❌ Galat
+            </button>
+            <button id="btn-right" class="game-btn right" onclick="checkAnswer(true)">
+                ✅ Sahi
+            </button>
+        </div>
+
+        <!-- Feedback Overlay (Correct/Incorrect) -->
+        <div id="feedback-overlay" class="hidden">
+            <div class="feedback-content">
+                <h1 id="feedback-title"></h1>
+                <p id="feedback-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
