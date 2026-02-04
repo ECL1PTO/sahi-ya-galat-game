@@ -412,9 +412,12 @@ function loadQuestion() {
     questEnglish.textContent = q.english;
 
     // Generate Dynamic Image
-    // Using Pollinations AI
-    const prompt = `An_illustration_of_rural_India_depicting_${encodeURIComponent(q.english.replace(/ /g, "_").substring(0, 100))}`;
-    const imageUrl = `https://image.pollinations.ai/prompt/${prompt}?width=720&height=1280&nologo=true`;
+    // Clean the prompt: remove punctuation, extra spaces, and keep it simple
+    const cleanText = q.english.replace(/[^\w\s]/gi, '').replace(/\s+/g, '_').substring(0, 80);
+    const prompt = `An_illustration_of_rural_India_style_art_depicting_${cleanText}`;
+    const imageUrl = `https://image.pollinations.ai/prompt/${prompt}?width=720&height=1280&nologo=true&seed=${Math.floor(Math.random() * 1000)}`;
+
+    console.log("Loading Image:", imageUrl); // Debugging
 
     // Smooth transition
     const tempImg = new Image();

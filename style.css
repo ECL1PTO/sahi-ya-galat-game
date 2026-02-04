@@ -25,13 +25,15 @@ html {
 #game-container {
     position: relative;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
+    /* Better for mobile browsers */
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     /* Align content to bottom */
     align-items: center;
-    padding-bottom: 50px;
+    padding-bottom: 30px;
+    overflow: hidden;
 }
 
 #background-layer {
