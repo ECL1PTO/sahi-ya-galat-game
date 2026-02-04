@@ -128,11 +128,17 @@ function loadQuestion() {
     };
 
     imgObj.onerror = () => {
-        console.warn("AI Image failed to load, using fallback gradient.");
-        // Fallback Gradient if API is down
-        const hues = [200, 280, 150, 30, 340];
-        const randomHue = hues[Math.floor(Math.random() * hues.length)];
-        bgLayer.style.backgroundImage = `linear-gradient(135deg, hsl(${randomHue}, 60%, 20%), hsl(${randomHue}, 40%, 10%))`;
+        console.warn("AI Image failed to load. Switching to Dynamic Photo Search (LoremFlickr).");
+
+        // Extract a simple keyword for search (e.g., "pickles", "hair", "cow")
+        // Get longest word in the sentence as a proxy for "topic"
+        const words = q.english.replace(/[^\w\s]/gi, '').split(' ');
+        const keyword = words.sort((a, b) => b.length - a.length)[0] || 'india';
+
+        // Use LoremFlickr as a reliable fallback
+        const fallbackUrl = `https://loremflickr.com/720/1280/india,${keyword}/all?lock=${currentQuestionIndex}`;
+
+        bgLayer.style.backgroundImage = `url('${fallbackUrl}')`;
         bgLayer.style.opacity = '1';
     };
 }
