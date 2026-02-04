@@ -34,6 +34,8 @@ html {
     align-items: center;
     padding-bottom: 30px;
     overflow: hidden;
+    z-index: 5;
+    /* Ensure content is above background */
 }
 
 #background-layer {
@@ -45,7 +47,8 @@ html {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    z-index: -1;
+    z-index: 0;
+    /* Was -1, moved to 0 to sit above body bg */
     transition: background-image 0.5s ease-in-out;
 }
 
